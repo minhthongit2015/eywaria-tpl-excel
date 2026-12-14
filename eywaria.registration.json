@@ -1,0 +1,28 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-excel",
+      "displayName": "Excel add-in",
+      "kind": "app",
+      "definitions": ["packages/eywarian/src"],
+      "users": "owner-reach",
+      "origins": ["https://localhost:4270", "https://127.0.0.1:4270"]
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-excel-web",
+      "name": "Excel add-in",
+      "kind": "web-app",
+      "path": "packages/addin",
+      "eywarian": "eywaria-tpl-excel",
+      "channels": ["web-cdn"],
+      "build": {
+        "command": "pnpm build",
+        "output": "dist"
+      }
+    }
+  ]
+}

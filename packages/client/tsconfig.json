@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "noEmit": true,
+    "types": ["office-js"]
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "@eywaria-tpl-excel/addin",
+  "version": "1.0.0",
+  "description": "Excel Add-in Template — task pane and custom functions over a shared runtime (SolidJS + Vite)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "start": "office-addin-debugging start manifest.xml",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-libs/icons": "workspace:*",
+    "@eywaria-libs/ui-integrations": "workspace:*",
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@eywaria/eywaria-client-solidjs": "workspace:*",
+    "@solidjs/router": "1.0.0",
+    "@eywaria-tpl-excel/client": "workspace:*",
+    "@eywaria-tpl-excel/core": "workspace:*",
+    "@eywaria-tpl-excel/eywarian": "workspace:*",
+    "solid-js": "^1.9.15"
+  },
+  "devDependencies": {
+    "@eywaria-libs/eywarian-vite": "workspace:*",
+    "@types/custom-functions-runtime": "^1.6.12",
+    "@types/office-js": "^1.0.591",
+    "@types/node": "22.15.21",
+    "office-addin-debugging": "^6.1.1",
+    "office-addin-manifest": "^2.1.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.14",
+    "vite-plugin-mkcert": "^2.0.0",
+    "vite-plugin-solid": "^2.11.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/taskpane/index.tsx",
+      "import": "./src/taskpane/index.tsx"
+    },
+    "./functions": {
+      "types": "./src/functions/functions.ts",
+      "import": "./src/functions/functions.ts"
+    }
+  }
+}

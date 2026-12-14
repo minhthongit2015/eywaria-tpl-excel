@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "package": "packages/addin",
+      "disposition": "optional",
+      "basis": "local-only",
+      "reason": "The task pane, the custom functions and the commands work on the open workbook with no account and no server, so the account entry is a link above the page and never a gate: the shared account pages (at /account/*, answered with the task pane's document), several accounts at once and the account menu are mounted, and none of them waits for the server.",
+      "resumption": "off",
+      "resumptionReason": "An Office add-in has no secure store: the roaming settings sync the secret to the person's other machines and no OS credential store is reachable from the task pane, so localStorage is the only place and it is no better than the cookie it would replace. Off by default; a deployment that accepts that turns it on by passing sessionResumption with WebStorageSessionResumptionStoreImpl and registering its https origin."
+    }
+  ]
+}

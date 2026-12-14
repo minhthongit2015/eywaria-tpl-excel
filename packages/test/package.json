@@ -1,0 +1,29 @@
+{
+  "name": "@eywaria-tpl-excel/test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The only package that owns test files — shared state, the core API, the custom functions, and the eywarian contract",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-libs/ui-integrations": "workspace:*",
+    "@eywaria/eywaria-client-solidjs": "workspace:*",
+    "@eywaria/eywarian-core": "workspace:*",
+    "@eywaria-tpl-excel/addin": "workspace:*",
+    "@eywaria-tpl-excel/client": "workspace:*",
+    "@eywaria-tpl-excel/core": "workspace:*",
+    "@eywaria-tpl-excel/eywarian": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/custom-functions-runtime": "^1.6.12",
+    "@types/node": "22.15.21",
+    "@types/office-js": "^1.0.591",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.7"
+  }
+}

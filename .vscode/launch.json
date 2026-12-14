@@ -1,0 +1,51 @@
+{
+  // Debugging goes through the package scripts rather than around them: a
+  // launch config that spells out its own runtime invocation is a second
+  // definition of how this app starts, and it is the one nobody updates.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Add-in: attach to the Office task pane (Edge)",
+      "type": "msedge",
+      "request": "attach",
+      "port": 4272,
+      "url": "https://localhost:4270/taskpane.html",
+      "webRoot": "${workspaceFolder}/packages/addin/src",
+      "sourceMaps": true,
+      "presentation": {
+        "group": "1-run",
+        "order": 1
+      }
+    },
+    {
+      "name": "Tests: current file (debug)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "vitest", "run", "--no-file-parallelism", "${relativeFile}"],
+      "cwd": "${workspaceFolder}",
+      "autoAttachChildProcesses": true,
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "presentation": {
+        "group": "2-tests",
+        "order": 1
+      }
+    },
+    {
+      "name": "Tests: whole suite (debug)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "vitest", "run", "--no-file-parallelism"],
+      "cwd": "${workspaceFolder}",
+      "autoAttachChildProcesses": true,
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "presentation": {
+        "group": "2-tests",
+        "order": 2
+      }
+    }
+  ]
+}
